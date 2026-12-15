@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechDoc tech support</title>
+<meta name="claude:search" content="A professional website for TechDoc, a commercial IT installation and support business in Melbourne that sets up office computers, printers, networks and full office tech fit-outs, and also repairs personal computers. Visitors see the services, the types of businesses served, how a job works, the flat call-out fee, areas covered, and contact the business by phone, email or an enquiry form. It looks like an established IT services company site with a dark hero band, a clean bordered services grid and a blue brand colour on black and white.">
+<meta name="description" content="TechDoc installs and supports office computers, printers, networks and complete office tech fit-outs, and repairs personal computers, across Melbourne's east. $50 flat call-out fee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#16191d,#eceef1);--soft:light-dark(#5b6169,#a9afb8);--rule:light-dark(#e2e4e8,#2a2e35);--tint:light-dark(#f5f6f7,#1a1d22);--dark:#0a0a0a;--red:#1557d6;--red2:#0f45ad}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.015em}
+h1{font-size:clamp(34px,4.8vw,50px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #4d90fe;outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:4px;background:var(--red);color:#fff;font:600 17px "Public Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--red2)}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.guess{background:#fff1b8;color:#5a4500;border-radius:3px;padding:1px 6px;font-size:13px;font-weight:600;white-space:nowrap;vertical-align:middle}
+.guess::before{content:"Guess: "}
+.kicker{font-size:15px;font-weight:600;color:var(--red);margin-bottom:10px}
+.lede{color:var(--soft);font-size:18px;max-width:62ch;margin-top:14px}
+
+/* top bar + header */
+.top{background:#000;color:#c5cad1;font-size:14px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding-block:8px}
+.top a{color:#fff;font-weight:600;text-decoration:none}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;align-items:center;gap:28px;min-height:74px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:23px;letter-spacing:-.02em}
+.logo svg{width:30px;height:30px;flex:none}
+.logo span{color:var(--red)}
+nav{margin-left:auto;display:flex;gap:28px;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:16px}
+nav a:hover{color:var(--red)}
+nav .btn{min-height:44px;padding:0 20px;font-size:16px}
+nav .btn:hover{color:#fff}
+@media(max-width:860px){nav a.lnk{display:none}}
+
+/* hero */
+.hero{background:var(--dark);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center;padding-block:72px}
+.hero p.sub{color:#c5cad1;font-size:19px;margin:20px 0 32px;max-width:46ch}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px}
+.photo{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;background:#1a1a1a}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:48px;gap:36px}}
+
+/* trust strip */
+.strip{border-bottom:1px solid var(--rule)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.strip div{padding:26px 24px 26px 0}
+.strip div+div{padding-left:24px;border-left:1px solid var(--rule)}
+.strip b{display:block;font-size:18px}
+.strip span{color:var(--soft);font-size:15px}
+@media(max-width:760px){.strip .wrap{grid-template-columns:minmax(0,1fr)}.strip div+div{border-left:0;border-top:1px solid var(--rule);padding-left:0}}
+
+section{padding:88px 0}
+.tint{background:var(--tint)}
+
+/* services */
+.tabs{display:flex;gap:8px;margin-top:32px;flex-wrap:wrap}
+.tabs button{font:600 16px "Public Sans",sans-serif;padding:0 20px;min-height:44px;border-radius:4px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.grid div{padding:28px 26px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--bg)}
+.grid p{color:var(--soft);margin-top:8px;font-size:16px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+.personal{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:56px;padding:40px;border:1px solid var(--rule);border-radius:6px;background:var(--tint)}
+.personal ul{margin:0;padding-left:20px;color:var(--soft)}
+.personal li{margin:4px 0}
+.personal .btn{margin-top:22px}
+@media(max-width:860px){.personal{grid-template-columns:minmax(0,1fr);gap:20px;padding:26px}}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:44px;counter-reset:s}
+.steps div{border-top:2px solid var(--ink);padding-top:20px}
+.steps h3::before{counter-increment:s;content:"Step " counter(s);display:block;font-size:14px;font-weight:600;color:var(--red);margin-bottom:8px}
+.steps p{color:var(--soft);margin-top:8px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr);gap:28px}}
+
+/* fee band */
+.fee{background:var(--red);color:#fff;padding:64px 0}
+.fee .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:48px;align-items:center}
+.fee .num{font-size:clamp(72px,10vw,112px);font-weight:800;line-height:.9;letter-spacing:-.04em}
+.fee p{margin-top:10px;color:#dbe6fb;max-width:52ch}
+.fee .btn{background:#fff;color:var(--red)}
+.fee .btn:hover{background:#f3f3f3}
+@media(max-width:860px){.fee .wrap{grid-template-columns:minmax(0,1fr);gap:20px}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:64px;align-items:start}
+.about p+p{margin-top:16px}
+.about .body{color:var(--soft);margin-top:20px}
+.facts{border:1px solid var(--rule);border-radius:6px;background:var(--bg)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:16px 22px;flex-wrap:wrap}
+.facts div+div{border-top:1px solid var(--rule)}
+.facts dt{color:var(--soft)}
+.facts dd{margin:0;font-weight:600;text-align:right}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr);gap:36px}}
+
+.subs{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:28px 0 0;list-style:none}
+.subs li{border:1px solid var(--rule);border-radius:4px;padding:8px 14px;font-size:16px;background:var(--bg)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:64px}
+.ways{margin-top:32px;display:grid;gap:22px}
+.ways small{display:block;color:var(--soft);font-size:14px;font-weight:500}
+.ways a,.ways .v{font-size:20px;font-weight:700;text-decoration:none}
+.ways a:hover{color:var(--red)}
+.card{background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:32px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+form .full{grid-column:1/-1}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,textarea,select{font:inherit;font-size:16px;padding:11px 13px;border:1px solid light-dark(#c4c8ce,#3a3f47);border-radius:4px;background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--red);outline-offset:-1px;border-color:transparent}
+textarea{min-height:130px;resize:vertical}
+.note{font-size:14px;color:var(--soft)}
+#sent{display:none;font-size:15px;border-left:3px solid var(--red);padding-left:12px}
+@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}.card{padding:22px}}
+
+/* footer */
+footer{background:var(--dark);color:#a9afb8;font-size:15px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:32px;padding-block:56px}
+footer h4{color:#fff;font-size:15px;margin:0 0 12px}
+footer p{margin-bottom:6px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+footer .logo{color:#fff;margin-bottom:12px}
+footer .base{border-top:1px solid #262626;padding-block:20px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-size:14px}
+@media(max-width:860px){footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){footer .cols{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <span>Commercial IT installation and personal computer repairs, Melbourne's east · Weekdays 6pm to 9pm, weekends 9am to 9pm</span>
+    <span>Call <a href="tel:0434934334">0434 934 334</a></span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="5" fill="#1557d6"/><path d="M12 6h6v6h6v6h-6v6h-6v-6H6v-6h6z" fill="#fff"/></svg>Tech<span>Doc</span></a>
+    <nav>
+      <a class="lnk" href="#services">Services</a>
+      <a class="lnk" href="#personal">Personal repairs</a>
+      <a class="lnk" href="#about">About</a>
+      <a class="lnk" href="#areas">Service areas</a>
+      <a class="btn" href="#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Office IT installation and fit-outs for Melbourne businesses</h1>
+      <p class="sub">From a single workstation to a complete new office, TechDoc supplies, installs and configures the computers, printers and networks your business runs on, and supports them after. We also repair personal computers and laptops.</p>
+      <div class="row">
+        <a class="btn" href="#contact">Contact Us</a>
+        <a class="btn ghost" href="tel:0434934334">Call 0434 934 334</a>
+      </div>
+    </div>
+    <img class="photo" src="images/server-racks.jpg" alt="Server racks with neatly cabled network equipment" width="1400" height="786">
+  </div>
+</div>
+
+<div class="strip">
+  <div class="wrap">
+    <div><b>$50 flat call-out fee</b><span>Anywhere in our service area</span></div>
+    <div><b>After hours and weekends</b><span>Installs that don't disrupt your working day</span></div>
+    <div><b>Business and personal</b><span>Office installs and personal computer repairs</span></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <p class="kicker">Services</p>
+    <h2>Commercial IT services</h2>
+    <p class="lede">Everything a modern office needs to get working, installed properly and documented so it keeps working. <span class="guess">confirm services</span></p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="biz" id="t-biz">Business and office</button>
+      <button role="tab" aria-selected="false" data-t="home" id="t-home">Personal and home</button>
+    </div>
+    <div class="grid" id="grid" role="tabpanel"></div>
+    <div class="personal" id="personal">
+      <div>
+        <p class="kicker">Personal computer repairs</p>
+        <h2>Not a business? We fix personal computers too</h2>
+        <p class="lede">If your own laptop or desktop is playing up, we'll come to you and repair it for the same $50 flat call-out fee. Windows PCs and Macs.</p>
+        <a class="btn" href="#contact">Contact Us</a>
+      </div>
+      <ul>
+        <li>Slow, freezing or crashing computers</li>
+        <li>Won't turn on or won't start up</li>
+        <li>Cracked screens, keyboards and batteries</li>
+        <li>Virus, pop-up and scam clean-ups</li>
+        <li>Lost files and data recovery</li>
+        <li>Upgrades and new computer setup</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="tint" id="clients">
+  <div class="wrap">
+    <p class="kicker">Who we work with</p>
+    <h2>Businesses we set up</h2>
+    <p class="lede">Small and medium businesses that need their technology installed properly and working from day one. <span class="guess">adjust to the businesses you target</span></p>
+    <ul class="subs"><li>Offices</li><li>Medical and dental clinics</li><li>Retail shops</li><li>Real estate agencies</li><li>Accountants and law firms</li><li>Cafes and hospitality</li><li>Trades businesses</li><li>Schools and childcare</li></ul>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2>From quote to working office</h2>
+    <div class="steps">
+      <div><h3>Tell us what you need</h3><p>Call or send an enquiry with the size of your office and what needs installing or fixing.</p></div>
+      <div><h3>Site visit and quote</h3><p>We visit for a flat $50 call-out fee, assess the site and agree the scope and cost with you before work begins.</p></div>
+      <div><h3>Install and handover</h3><p>We install and test everything, then hand over with notes on what was set up so your team can get straight to work.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="fee">
+  <div class="wrap">
+    <span class="num">$50</span>
+    <div>
+      <h2>Flat call-out fee</h2>
+      <p>One fixed fee to bring a technician to your premises anywhere in our service area. No hidden travel charges.</p>
+    </div>
+    <a class="btn" href="#contact">Contact Us</a>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <p class="kicker">About</p>
+      <h2>Local, independent commercial IT</h2>
+      <div class="body">
+        <p><span class="guess">replace with your own story</span></p>
+        <p>TechDoc is an independent Melbourne IT installation and support business run by Youssef. We work with offices, shops and clinics that want their technology installed properly by someone local, without the overheads of a large IT firm.</p>
+        <p>Every job gets the same approach: plan it properly, install it neatly, test everything and only recommend what your business actually needs.</p>
+      </div>
+    </div>
+    <dl class="facts">
+      <div><dt>Call-out fee</dt><dd>$50 flat</dd></div>
+      <div><dt>Hours</dt><dd>Weekdays 6pm to 9pm<br>Weekends 9am to 9pm</dd></div>
+      <div><dt>Address</dt><dd>545 Warrigal Road<br>Ashwood VIC 3147</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="tint" id="areas">
+  <div class="wrap">
+    <p class="kicker">Service areas</p>
+    <h2>Where we work</h2>
+    <p class="lede">Based in Ashwood, we work with businesses across Melbourne's eastern suburbs. If you're nearby but not listed, get in touch and we'll do our best to help.</p>
+    <ul class="subs">
+      <li>Ashwood</li><li>Ashburton</li><li>Burwood</li><li>Burwood East</li><li>Chadstone</li><li>Mount Waverley</li><li>Glen Waverley</li><li>Glen Iris</li><li>Malvern East</li><li>Box Hill South</li><li>Camberwell</li><li>Oakleigh</li><li>Surrey Hills</li><li>Hughesdale</li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <p class="kicker">Contact</p>
+      <h2>Contact Us</h2>
+      <p class="lede">Tell us about your office or project and we'll get back to you, usually the same evening. We work after hours and on weekends, so installs don't disrupt your working day.</p>
+      <div class="ways">
+        <p><small>Phone</small><a href="tel:0434934334">0434 934 334</a></p>
+        <p><small>Email</small><a href="mailto:contact@techdocmelb.com">contact@techdocmelb.com</a></p>
+        <p><small>Address</small><span class="v">545 Warrigal Road, Ashwood VIC 3147</span></p>
+        <p><small>Hours</small><span class="v">Weekdays 6pm to 9pm<br>Weekends 9am to 9pm</span></p>
+      </div>
+    </div>
+    <div class="card">
+      <form id="f">
+        <label>Name<input id="n" required autocomplete="name"></label>
+        <label>Business name<input id="b" autocomplete="organization"></label>
+        <label>Phone<input id="p" type="tel" required autocomplete="tel"></label>
+        <label>Email<input id="e" type="email" autocomplete="email"></label>
+        <label>Suburb<input id="s" autocomplete="address-level2"></label>
+        <label>Number of staff<input id="z" inputmode="numeric"></label>
+        <label class="full">Type of service<select id="k"><option>Office fit-out</option><option>Computer installation</option><option>Printer installation</option><option>Network and Wi-Fi</option><option>Personal computer repair</option><option>Business repair or support</option><option>Other</option></select></label>
+        <label class="full">Project details<textarea id="m" required></textarea></label>
+        <div class="full"><button class="btn" type="submit">Contact Us</button></div>
+        <p class="note full">Submitting opens your email app with your enquiry ready to send.</p>
+        <p id="sent" class="full">Your email app should have opened. If not, please call or email us directly.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="5" fill="#1557d6"/><path d="M12 6h6v6h6v6h-6v6h-6v-6H6v-6h6z" fill="#fff"/></svg>TechDoc</a>
+      <p>Commercial IT installation, office fit-outs, support and personal computer repairs across Melbourne's east.</p>
+    </div>
+    <div><h4>Contact</h4><p><a href="tel:0434934334">0434 934 334</a></p><p><a href="mailto:contact@techdocmelb.com">contact@techdocmelb.com</a></p></div>
+    <div><h4>Hours</h4><p>Weekdays 6pm to 9pm</p><p>Weekends 9am to 9pm</p></div>
+    <div><h4>Address</h4><p>545 Warrigal Road</p><p>Ashwood VIC 3147</p></div>
+  </div>
+  <div class="wrap base"><span>&copy; <span id="yr"></span> TechDoc. All rights reserved.</span><span>$50 flat call-out fee</span></div>
+</footer>
+
+<script>
+{
+  const EMAIL = 'contact@techdocmelb.com';
+  const S = {
+    home: [
+      ['Personal computer repairs','Laptops and desktops that are slow, crashing, won\'t start or have broken screens, keyboards or batteries.'],
+      ['Virus and malware removal','Removal of viruses, pop-ups and unwanted software, plus a security check-up.'],
+      ['Wi-Fi and NBN setup','Modem and mesh Wi-Fi installation, dead-spot fixes and dropout troubleshooting.'],
+      ['Phones and tablets','New device setup, data transfer, email and app configuration.'],
+      ['Data backup and recovery','Automatic backup setup and recovery of lost photos and files.'],
+      ['Printers and devices','Printer, scanner, smart TV and streaming device setup and troubleshooting.']
+    ],
+    biz: [
+      ['Office fit-outs','Complete technology setup for new or relocated offices: desks, screens, computers, printers and network, ready for day one.'],
+      ['Computer installation','New desktops and laptops unboxed, configured, joined to your systems and deployed to each desk.'],
+      ['Printer installation','Office printers, copiers and scanners installed, networked and set up for every staff member.'],
+      ['Networks and Wi-Fi','Routers, switches, access points and network cabling for reliable office-wide coverage.'],
+      ['Meeting rooms and displays','Screens, conference cameras, speakerphones and video calling set up in meeting rooms.'],
+      ['Email and Microsoft 365','Business email, Microsoft 365 and Google Workspace accounts set up for your team.'],
+      ['Point of sale and peripherals','POS terminals, receipt printers, barcode scanners and docks connected and working.'],
+      ['Backups and security','Backup routines, antivirus and sensible security settings across every device.'],
+      ['Ongoing support','Call-out support when something stops working, from the technician who set it up.']
+    ]
+  };
+  const grid = document.getElementById('grid');
+  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const show = t => {
+    grid.innerHTML = S[t].map(([h,d]) => `<div><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('');
+    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
+    grid.setAttribute('aria-labelledby', 't-' + t);
+  };
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => show(b.dataset.t)));
+  show('biz');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  document.getElementById('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const body = `Name: ${v('n')}\nBusiness: ${v('b')}\nStaff: ${v('z')}\nPhone: ${v('p')}\nEmail: ${v('e')}\nSuburb: ${v('s')}\nService: ${v('k')}\n\n${v('m')}`;
+    location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('TechDoc enquiry: ' + v('n')) + '&body=' + encodeURIComponent(body);
+    document.getElementById('sent').style.display = 'block';
+  });
+}
+</script>
+</body>
+</html>
