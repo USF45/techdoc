@@ -76,11 +76,37 @@ section{padding:88px 0}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
 
-.personal{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:56px;padding:40px;border:1px solid var(--rule);border-radius:6px;background:var(--tint)}
-.personal ul{margin:0;padding-left:20px;color:var(--soft)}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.feat figure{margin:0}
+.feat img,.pimg,.cimg{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;background:var(--tint)}
+.feat figcaption{padding-top:16px}
+.feat p{color:var(--soft);font-size:16px;margin-top:6px}
+@media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}}
+.more{margin-top:64px}
+.more h3{font-size:22px}
+.personal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:80px}
+.personal ul{margin:16px 0 0;padding-left:20px;color:var(--soft);columns:2 200px}
 .personal li{margin:4px 0}
-.personal .btn{margin-top:22px}
-@media(max-width:860px){.personal{grid-template-columns:minmax(0,1fr);gap:20px;padding:26px}}
+.personal .btn{margin-top:24px}
+@media(max-width:860px){.personal{grid-template-columns:minmax(0,1fr);gap:24px}}
+.clients{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+@media(max-width:860px){.clients{grid-template-columns:minmax(0,1fr);gap:28px}}
+.revs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:56px;align-items:start}
+.gbox{border:1px solid var(--rule);border-radius:6px;padding:28px;background:var(--bg)}
+.gbox .g{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px}
+.gbox .g svg{width:28px;height:28px;flex:none}
+.gbox p{color:var(--soft);margin-top:12px}
+.gbox .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+[hidden]{display:none!important}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--rule)}
+.btn.line:hover{background:var(--tint)}
+#reviews-list{display:grid;gap:16px}
+.rv{border:1px solid var(--rule);border-radius:6px;padding:22px 24px;background:var(--bg)}
+.rv .st{color:#f5b400;letter-spacing:2px}
+.rv p{margin-top:8px}
+.rv small{display:block;color:var(--soft);margin-top:10px}
+.empty{border:1.5px dashed var(--rule);border-radius:6px;padding:28px;color:var(--soft)}
+@media(max-width:860px){.revs{grid-template-columns:minmax(0,1fr);gap:28px}}
 /* process */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:44px;counter-reset:s}
 .steps div{border-top:2px solid var(--ink);padding-top:20px}
@@ -158,7 +184,7 @@ footer .base{border-top:1px solid #262626;padding-block:20px;display:flex;flex-w
       <a class="lnk" href="#services">Services</a>
       <a class="lnk" href="#personal">Personal repairs</a>
       <a class="lnk" href="#about">About</a>
-      <a class="lnk" href="#areas">Service areas</a>
+      <a class="lnk" href="#reviews">Reviews</a>
       <a class="btn" href="#contact">Contact Us</a>
     </nav>
   </div>
@@ -192,36 +218,46 @@ footer .base{border-top:1px solid #262626;padding-block:20px;display:flex;flex-w
     <p class="kicker">Services</p>
     <h2>Commercial IT services</h2>
     <p class="lede">Everything a modern office needs to get working, installed properly and documented so it keeps working.</p>
+    <div class="feat">
+      <figure><img src="images/office.jpg" alt="Open-plan office with rows of workstations and monitors" loading="lazy" width="1100" height="733"><figcaption><h3>Office fit-outs</h3><p>Moving in or expanding? We set up every desk with computers, screens, docks and printers, and get the network running, so your team can start on day one.</p></figcaption></figure>
+      <figure><img src="images/network.jpg" alt="Network patch panel with blue ethernet cables" loading="lazy" width="1100" height="733"><figcaption><h3>Networks and cabling</h3><p>Routers, switches, Wi-Fi access points and tidy, labelled patch panels that are easy to look after.</p></figcaption></figure>
+      <figure><img src="images/printer.jpg" alt="Office printer ready to be installed" loading="lazy" width="1100" height="733"><figcaption><h3>Printers and copiers</h3><p>Printers, copiers and scanners installed and networked, and set up on every computer and phone that needs them.</p></figcaption></figure>
+    </div>
+    <div class="more"><h3>Everything else we do</h3></div>
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-t="biz" id="t-biz">Business and office</button>
       <button role="tab" aria-selected="false" data-t="home" id="t-home">Personal and home</button>
     </div>
     <div class="grid" id="grid" role="tabpanel"></div>
     <div class="personal" id="personal">
+      <img class="pimg" src="images/repair.jpg" alt="Technician repairing the inside of a device with a screwdriver" loading="lazy" width="1100" height="733">
       <div>
         <p class="kicker">Personal computer repairs</p>
-        <h2>Not a business? We fix personal computers too</h2>
-        <p class="lede">If your own laptop or desktop is playing up, we'll come to you and repair it for the same $50 flat call-out fee. Windows PCs and Macs.</p>
+        <h2>Your own computer playing up? We fix those too</h2>
+        <p class="lede">Not everything is an office job. If your laptop or desktop at home needs fixing, we'll come to you for the same $50 flat call-out fee. Windows PCs and Macs.</p>
+        <ul>
+          <li>Slow, freezing or crashing</li>
+          <li>Won't turn on or start up</li>
+          <li>Screens, keyboards and batteries</li>
+          <li>Virus and scam clean-ups</li>
+          <li>Lost files and data recovery</li>
+          <li>Upgrades and new setups</li>
+        </ul>
         <a class="btn" href="#contact">Contact Us</a>
       </div>
-      <ul>
-        <li>Slow, freezing or crashing computers</li>
-        <li>Won't turn on or won't start up</li>
-        <li>Cracked screens, keyboards and batteries</li>
-        <li>Virus, pop-up and scam clean-ups</li>
-        <li>Lost files and data recovery</li>
-        <li>Upgrades and new computer setup</li>
-      </ul>
     </div>
   </div>
 </section>
 
 <section class="tint" id="clients">
-  <div class="wrap">
+  <div class="wrap clients">
+    <img class="cimg" src="images/meeting.jpg" alt="Meeting room with a large table, chairs and city views" loading="lazy" width="1100" height="880">
+    <div>
     <p class="kicker">Who we work with</p>
     <h2>Businesses we set up</h2>
     <p class="lede">Small and medium businesses that need their technology installed properly and working from day one.</p>
     <ul class="subs"><li>Offices</li><li>Medical and dental clinics</li><li>Retail shops</li><li>Real estate agencies</li><li>Accountants and law firms</li><li>Cafes and hospitality</li><li>Trades businesses</li><li>Schools and childcare</li></ul>
+    </div>
   </div>
 </section>
 
@@ -277,6 +313,26 @@ footer .base{border-top:1px solid #262626;padding-block:20px;display:flex;flex-w
   </div>
 </section>
 
+<section class="tint" id="reviews">
+  <div class="wrap revs">
+    <div>
+      <p class="kicker">Reviews</p>
+      <h2>What our clients say</h2>
+      <div class="gbox">
+        <div class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2 5-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.4v5.7C8 41.1 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.7 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.4C2.9 17.1 2 20.4 2 24s.9 6.9 2.4 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.4 2 8 6.9 4.4 14.1l7.3 5.7c1.7-5.2 6.6-9.1 12.3-9.1z"/></svg>Google reviews</div>
+        <p>We're a new local business, and every review helps. If we've helped you, we'd really appreciate a few words on Google.</p>
+        <div class="row">
+          <a class="btn" id="rv-write" href="#contact">Leave a review</a>
+          <a class="btn line" id="rv-read" href="#contact" hidden>Read all reviews</a>
+        </div>
+      </div>
+    </div>
+    <div id="reviews-list">
+      <div class="empty">Reviews from our Google Business Profile will appear here.</div>
+    </div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="wrap contact">
     <div>
@@ -325,6 +381,16 @@ footer .base{border-top:1px solid #262626;padding-block:20px;display:flex;flex-w
 <script>
 {
   const EMAIL = 'contact@techdocmelb.com';
+  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  /* Google reviews: paste your Google Business Profile links here, and copy real
+     reviews into REVIEWS as {name:'', stars:5, text:'', when:'Dec 2026'} */
+  const GOOGLE_REVIEW_URL = '';   // "Ask for reviews" link from your Business Profile
+  const GOOGLE_PROFILE_URL = '';  // link to your profile on Google Maps
+  const REVIEWS = [];
+  const rl = document.getElementById('reviews-list');
+  if (GOOGLE_REVIEW_URL) document.getElementById('rv-write').href = GOOGLE_REVIEW_URL;
+  if (GOOGLE_PROFILE_URL) { const r = document.getElementById('rv-read'); r.href = GOOGLE_PROFILE_URL; r.hidden = false; }
+  if (REVIEWS.length) rl.innerHTML = REVIEWS.map(r => `<div class="rv"><div class="st" aria-label="${r.stars} out of 5 stars">${'★'.repeat(r.stars)}</div><p>${esc(r.text)}</p><small>${esc(r.name)} · ${esc(r.when)}</small></div>`).join('');
   const S = {
     home: [
       ['Personal computer repairs','Laptops and desktops that are slow, crashing, won\'t start or have broken screens, keyboards or batteries.'],
@@ -347,7 +413,6 @@ footer .base{border-top:1px solid #262626;padding-block:20px;display:flex;flex-w
     ]
   };
   const grid = document.getElementById('grid');
-  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const show = t => {
     grid.innerHTML = S[t].map(([h,d]) => `<div><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('');
     document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
