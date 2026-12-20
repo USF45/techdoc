@@ -107,6 +107,20 @@ section{padding:88px 0}
 .rv small{display:block;color:var(--soft);margin-top:10px}
 .empty{border:1.5px dashed var(--rule);border-radius:6px;padding:28px;color:var(--soft)}
 @media(max-width:860px){.revs{grid-template-columns:minmax(0,1fr);gap:28px}}
+.callout{margin-top:22px;color:#c5cad1;font-size:16px}
+.intro2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:end}
+.intro2 p{color:var(--soft);font-size:18px}
+@media(max-width:860px){.intro2{grid-template-columns:minmax(0,1fr);gap:12px}}
+.feat{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important;grid-template-rows:auto auto}
+.feat .big{grid-row:span 2}
+.feat .big img{aspect-ratio:auto;height:100%;min-height:320px;max-height:520px}
+.feat figure:not(.big){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.feat figure:not(.big) figcaption{padding-top:0}
+@media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr)!important}.feat .big{grid-row:auto}.feat .big img{min-height:0;aspect-ratio:3/2}.feat figure:not(.big){grid-template-columns:minmax(0,1fr)}}
+.narrow{max-width:820px}
+#personal .personal{margin-top:0}
+.about .cimg{margin-bottom:20px;aspect-ratio:4/3}
+#reviews .revs:has(#reviews-list[hidden]){grid-template-columns:minmax(0,640px)}
 /* process */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:44px;counter-reset:s}
 .steps div{border-top:2px solid var(--ink);padding-top:20px}
@@ -172,7 +186,7 @@ footer .base{border-top:1px solid #262626;padding-block:20px;display:flex;flex-w
 
 <div class="top">
   <div class="wrap">
-    <span>Commercial IT installation and personal computer repairs, Melbourne's east · Weekdays 6pm to 9pm, weekends 9am to 9pm</span>
+    <span>Ashwood, VIC · Weekdays 6pm to 9pm, weekends 9am to 9pm</span>
     <span>Call <a href="tel:0434934334">0434 934 334</a></span>
   </div>
 </div>
@@ -182,7 +196,7 @@ footer .base{border-top:1px solid #262626;padding-block:20px;display:flex;flex-w
     <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="5" fill="#1557d6"/><path d="M12 6h6v6h6v6h-6v6h-6v-6H6v-6h6z" fill="#fff"/></svg>Tech<span>Doc</span></a>
     <nav>
       <a class="lnk" href="#services">Services</a>
-      <a class="lnk" href="#personal">Personal repairs</a>
+      <a class="lnk" href="#personal">Home repairs</a>
       <a class="lnk" href="#about">About</a>
       <a class="lnk" href="#reviews">Reviews</a>
       <a class="btn" href="#contact">Contact Us</a>
@@ -194,151 +208,107 @@ footer .base{border-top:1px solid #262626;padding-block:20px;display:flex;flex-w
 <div class="hero">
   <div class="wrap">
     <div>
-      <h1>Office IT installation and fit-outs for Melbourne businesses</h1>
-      <p class="sub">From a single workstation to a complete new office, TechDoc supplies, installs and configures the computers, printers and networks your business runs on, and supports them after. We also repair personal computers and laptops.</p>
+      <h1>IT installs and computer repairs in Melbourne's east</h1>
+      <p class="sub">I'm Youssef. I set up computers, printers and networks for small offices around Ashwood, and I fix personal computers too. I work evenings and weekends, so jobs get done without getting in the way of your day.</p>
       <div class="row">
         <a class="btn" href="#contact">Contact Us</a>
         <a class="btn ghost" href="tel:0434934334">Call 0434 934 334</a>
       </div>
+      <p class="callout">Call-out is a flat $50.</p>
     </div>
-    <img class="photo" src="images/server-racks.jpg" alt="Server racks with neatly cabled network equipment" width="1400" height="786">
-  </div>
-</div>
-
-<div class="strip">
-  <div class="wrap">
-    <div><b>$50 flat call-out fee</b><span>Anywhere in our service area</span></div>
-    <div><b>After hours and weekends</b><span>Installs that don't disrupt your working day</span></div>
-    <div><b>Business and personal</b><span>Office installs and personal computer repairs</span></div>
+    <img class="photo" src="images/server-racks.jpg" alt="Server racks with network equipment and cabling" width="1400" height="786">
   </div>
 </div>
 
 <section id="services">
   <div class="wrap">
-    <p class="kicker">Services</p>
-    <h2>Commercial IT services</h2>
-    <p class="lede">Everything a modern office needs to get working, installed properly and documented so it keeps working.</p>
-    <div class="feat">
-      <figure><img src="images/office.jpg" alt="Open-plan office with rows of workstations and monitors" loading="lazy" width="1100" height="733"><figcaption><h3>Office fit-outs</h3><p>Moving in or expanding? We set up every desk with computers, screens, docks and printers, and get the network running, so your team can start on day one.</p></figcaption></figure>
-      <figure><img src="images/network.jpg" alt="Network patch panel with blue ethernet cables" loading="lazy" width="1100" height="733"><figcaption><h3>Networks and cabling</h3><p>Routers, switches, Wi-Fi access points and tidy, labelled patch panels that are easy to look after.</p></figcaption></figure>
-      <figure><img src="images/printer.jpg" alt="Office printer ready to be installed" loading="lazy" width="1100" height="733"><figcaption><h3>Printers and copiers</h3><p>Printers, copiers and scanners installed and networked, and set up on every computer and phone that needs them.</p></figcaption></figure>
+    <div class="intro2">
+      <h2>Office setups</h2>
+      <p>Most of my work is getting offices up and running: a computer on every desk, a printer everyone can actually print to, and Wi-Fi that reaches the back room. New fit-out, a move, or a few new starters, it's the same job done carefully.</p>
     </div>
-    <div class="more"><h3>Everything else we do</h3></div>
+    <div class="feat">
+      <figure class="big"><img src="images/office.jpg" alt="Open-plan office with rows of workstations and monitors" loading="lazy" width="1100" height="733"><figcaption><h3>Office fit-outs</h3><p>Desks, screens, docks, computers and printers set up and tested before your staff walk in.</p></figcaption></figure>
+      <figure><img src="images/network.jpg" alt="Network patch panel with blue ethernet cables" loading="lazy" width="1100" height="733"><figcaption><h3>Networks and cabling</h3><p>Routers, switches and access points, with cables labelled so the next person isn't guessing.</p></figcaption></figure>
+      <figure><img src="images/printer.jpg" alt="Office printer" loading="lazy" width="1100" height="733"><figcaption><h3>Printers and copiers</h3><p>Installed, on the network and added to every computer that needs it.</p></figcaption></figure>
+    </div>
+    <h3 class="more">Other jobs I do</h3>
     <div class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-t="biz" id="t-biz">Business and office</button>
-      <button role="tab" aria-selected="false" data-t="home" id="t-home">Personal and home</button>
+      <button role="tab" aria-selected="true" data-t="biz" id="t-biz">For businesses</button>
+      <button role="tab" aria-selected="false" data-t="home" id="t-home">For home</button>
     </div>
     <div class="grid" id="grid" role="tabpanel"></div>
-    <div class="personal" id="personal">
-      <img class="pimg" src="images/repair.jpg" alt="Technician repairing the inside of a device with a screwdriver" loading="lazy" width="1100" height="733">
-      <div>
-        <p class="kicker">Personal computer repairs</p>
-        <h2>Your own computer playing up? We fix those too</h2>
-        <p class="lede">Not everything is an office job. If your laptop or desktop at home needs fixing, we'll come to you for the same $50 flat call-out fee. Windows PCs and Macs.</p>
-        <ul>
-          <li>Slow, freezing or crashing</li>
-          <li>Won't turn on or start up</li>
-          <li>Screens, keyboards and batteries</li>
-          <li>Virus and scam clean-ups</li>
-          <li>Lost files and data recovery</li>
-          <li>Upgrades and new setups</li>
-        </ul>
-        <a class="btn" href="#contact">Contact Us</a>
-      </div>
-    </div>
   </div>
 </section>
 
-<section class="tint" id="clients">
-  <div class="wrap clients">
-    <img class="cimg" src="images/meeting.jpg" alt="Meeting room with a large table, chairs and city views" loading="lazy" width="1100" height="880">
+<section class="tint" id="personal">
+  <div class="wrap personal">
+    <img class="pimg" src="images/repair.jpg" alt="Repairing the inside of a device with a screwdriver" loading="lazy" width="1100" height="733">
     <div>
-    <p class="kicker">Who we work with</p>
-    <h2>Businesses we set up</h2>
-    <p class="lede">Small and medium businesses that need their technology installed properly and working from day one.</p>
-    <ul class="subs"><li>Offices</li><li>Medical and dental clinics</li><li>Retail shops</li><li>Real estate agencies</li><li>Accountants and law firms</li><li>Cafes and hospitality</li><li>Trades businesses</li><li>Schools and childcare</li></ul>
+      <h2>Computer repairs at home</h2>
+      <p class="lede">Laptop or desktop playing up? I'll come to you and sort it out, Windows or Mac. Same $50 call-out as business jobs.</p>
+      <ul>
+        <li>Slow, freezing or crashing</li>
+        <li>Won't turn on or start up</li>
+        <li>Screens, keyboards and batteries</li>
+        <li>Viruses and scam clean-ups</li>
+        <li>Getting lost files back</li>
+        <li>Upgrades and new setups</li>
+      </ul>
+      <a class="btn" href="#contact">Contact Us</a>
     </div>
   </div>
 </section>
-
-<section id="process">
-  <div class="wrap">
-    <p class="kicker">How it works</p>
-    <h2>From quote to working office</h2>
-    <div class="steps">
-      <div><h3>Tell us what you need</h3><p>Call or send an enquiry with the size of your office and what needs installing or fixing.</p></div>
-      <div><h3>Site visit and quote</h3><p>We visit for a flat $50 call-out fee, assess the site and agree the scope and cost with you before work begins.</p></div>
-      <div><h3>Install and handover</h3><p>We install and test everything, then hand over with notes on what was set up so your team can get straight to work.</p></div>
-    </div>
-  </div>
-</section>
-
-<div class="fee">
-  <div class="wrap">
-    <span class="num">$50</span>
-    <div>
-      <h2>Flat call-out fee</h2>
-      <p>One fixed fee to bring a technician to your premises anywhere in our service area. No hidden travel charges.</p>
-    </div>
-    <a class="btn" href="#contact">Contact Us</a>
-  </div>
-</div>
 
 <section id="about">
   <div class="wrap about">
     <div>
-      <p class="kicker">About</p>
-      <h2>Local, independent commercial IT</h2>
+      <h2>About TechDoc</h2>
       <div class="body">
-        <p>TechDoc is an independent Melbourne IT installation and support business run by Youssef. We work with offices, shops and clinics that want their technology installed properly by someone local, without the overheads of a large IT firm.</p>
-        <p>Every job gets the same approach: plan it properly, install it neatly, test everything and only recommend what your business actually needs.</p>
+        <p>TechDoc is me, Youssef, working out of Ashwood. The person you speak to on the phone is the person who turns up and does the work.</p>
+        <p>Here's how a job usually goes. You call or send a message, and I come out for the $50 call-out. I have a look and tell you what it will cost before I start anything. Then I do the work, test it, and show you what I've set up.</p>
+        <p>I mostly work with small businesses nearby, like offices, clinics, shops, real estate agents, accountants and cafes. I'm also happy to help at home.</p>
       </div>
     </div>
-    <dl class="facts">
-      <div><dt>Call-out fee</dt><dd>$50 flat</dd></div>
-      <div><dt>Hours</dt><dd>Weekdays 6pm to 9pm<br>Weekends 9am to 9pm</dd></div>
-      <div><dt>Address</dt><dd>545 Warrigal Road<br>Ashwood VIC 3147</dd></div>
-    </dl>
+    <div>
+      <img class="cimg" src="images/meeting.jpg" alt="Office meeting room with a long table" loading="lazy" width="1100" height="880">
+      <dl class="facts">
+        <div><dt>Call-out</dt><dd>$50 flat</dd></div>
+        <div><dt>Hours</dt><dd>Weekdays 6pm to 9pm<br>Weekends 9am to 9pm</dd></div>
+        <div><dt>Address</dt><dd>545 Warrigal Road<br>Ashwood VIC 3147</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
 <section class="tint" id="areas">
-  <div class="wrap">
-    <p class="kicker">Service areas</p>
-    <h2>Where we work</h2>
-    <p class="lede">Based in Ashwood, we work with businesses across Melbourne's eastern suburbs. If you're nearby but not listed, get in touch and we'll do our best to help.</p>
-    <ul class="subs">
-      <li>Ashwood</li><li>Ashburton</li><li>Burwood</li><li>Burwood East</li><li>Chadstone</li><li>Mount Waverley</li><li>Glen Waverley</li><li>Glen Iris</li><li>Malvern East</li><li>Box Hill South</li><li>Camberwell</li><li>Oakleigh</li><li>Surrey Hills</li><li>Hughesdale</li>
-    </ul>
+  <div class="wrap narrow">
+    <h2>Where I work</h2>
+    <p class="lede">I'm based in Ashwood and cover the suburbs around it: Ashburton, Burwood, Burwood East, Chadstone, Mount Waverley, Glen Waverley, Glen Iris, Malvern East, Box Hill South, Camberwell, Oakleigh, Surrey Hills and Hughesdale. A bit further out? Call anyway.</p>
   </div>
 </section>
 
-<section class="tint" id="reviews">
+<section id="reviews">
   <div class="wrap revs">
     <div>
-      <p class="kicker">Reviews</p>
-      <h2>What our clients say</h2>
+      <h2>Reviews</h2>
       <div class="gbox">
         <div class="g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2 5-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.4v5.7C8 41.1 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.7 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.4C2.9 17.1 2 20.4 2 24s.9 6.9 2.4 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.4 2 8 6.9 4.4 14.1l7.3 5.7c1.7-5.2 6.6-9.1 12.3-9.1z"/></svg>Google reviews</div>
-        <p>We're a new local business, and every review helps. If we've helped you, we'd really appreciate a few words on Google.</p>
+        <p>TechDoc is new, so there aren't many reviews yet. If I've done a job for you, a quick Google review would help a lot.</p>
         <div class="row">
           <a class="btn" id="rv-write" href="#contact">Leave a review</a>
           <a class="btn line" id="rv-read" href="#contact" hidden>Read all reviews</a>
         </div>
       </div>
     </div>
-    <div id="reviews-list">
-      <div class="empty">Reviews from our Google Business Profile will appear here.</div>
-    </div>
+    <div id="reviews-list"></div>
   </div>
 </section>
 
-<section id="contact">
+<section class="tint" id="contact">
   <div class="wrap contact">
     <div>
-      <p class="kicker">Contact</p>
       <h2>Contact Us</h2>
-      <p class="lede">Tell us about your office or project and we'll get back to you, usually the same evening. We work after hours and on weekends, so installs don't disrupt your working day.</p>
+      <p class="lede">Calling or texting is quickest. I usually get back to you the same evening.</p>
       <div class="ways">
         <p><small>Phone</small><a href="tel:0434934334">0434 934 334</a></p>
         <p><small>Email</small><a href="mailto:contact@techdocmelb.com">contact@techdocmelb.com</a></p>
@@ -349,16 +319,16 @@ footer .base{border-top:1px solid #262626;padding-block:20px;display:flex;flex-w
     <div class="card">
       <form id="f">
         <label>Name<input id="n" required autocomplete="name"></label>
-        <label>Business name<input id="b" autocomplete="organization"></label>
+        <label>Business name (if any)<input id="b" autocomplete="organization"></label>
         <label>Phone<input id="p" type="tel" required autocomplete="tel"></label>
         <label>Email<input id="e" type="email" autocomplete="email"></label>
         <label>Suburb<input id="s" autocomplete="address-level2"></label>
         <label>Number of staff<input id="z" inputmode="numeric"></label>
         <label class="full">Type of service<select id="k"><option>Office fit-out</option><option>Computer installation</option><option>Printer installation</option><option>Network and Wi-Fi</option><option>Personal computer repair</option><option>Business repair or support</option><option>Other</option></select></label>
-        <label class="full">Project details<textarea id="m" required></textarea></label>
+        <label class="full">What do you need?<textarea id="m" required></textarea></label>
         <div class="full"><button class="btn" type="submit">Contact Us</button></div>
-        <p class="note full">Submitting opens your email app with your enquiry ready to send.</p>
-        <p id="sent" class="full">Your email app should have opened. If not, please call or email us directly.</p>
+        <p class="note full">This opens your email app with your message filled in.</p>
+        <p id="sent" class="full">Your email app should have opened. If not, just call or email me.</p>
       </form>
     </div>
   </div>
@@ -369,13 +339,13 @@ footer .base{border-top:1px solid #262626;padding-block:20px;display:flex;flex-w
   <div class="wrap cols">
     <div>
       <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="5" fill="#1557d6"/><path d="M12 6h6v6h6v6h-6v6h-6v-6H6v-6h6z" fill="#fff"/></svg>TechDoc</a>
-      <p>Commercial IT installation, office fit-outs, support and personal computer repairs across Melbourne's east.</p>
+      <p>IT installs and computer repairs around Ashwood and Melbourne's east.</p>
     </div>
     <div><h4>Contact</h4><p><a href="tel:0434934334">0434 934 334</a></p><p><a href="mailto:contact@techdocmelb.com">contact@techdocmelb.com</a></p></div>
     <div><h4>Hours</h4><p>Weekdays 6pm to 9pm</p><p>Weekends 9am to 9pm</p></div>
     <div><h4>Address</h4><p>545 Warrigal Road</p><p>Ashwood VIC 3147</p></div>
   </div>
-  <div class="wrap base"><span>&copy; <span id="yr"></span> TechDoc. All rights reserved.</span><span>$50 flat call-out fee</span></div>
+  <div class="wrap base"><span>&copy; <span id="yr"></span> TechDoc</span></div>
 </footer>
 
 <script>
@@ -390,6 +360,7 @@ footer .base{border-top:1px solid #262626;padding-block:20px;display:flex;flex-w
   const rl = document.getElementById('reviews-list');
   if (GOOGLE_REVIEW_URL) document.getElementById('rv-write').href = GOOGLE_REVIEW_URL;
   if (GOOGLE_PROFILE_URL) { const r = document.getElementById('rv-read'); r.href = GOOGLE_PROFILE_URL; r.hidden = false; }
+  if (!REVIEWS.length) rl.hidden = true;
   if (REVIEWS.length) rl.innerHTML = REVIEWS.map(r => `<div class="rv"><div class="st" aria-label="${r.stars} out of 5 stars">${'★'.repeat(r.stars)}</div><p>${esc(r.text)}</p><small>${esc(r.name)} · ${esc(r.when)}</small></div>`).join('');
   const S = {
     home: [
